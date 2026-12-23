@@ -15,7 +15,7 @@ class MY_Email extends CI_Email {
 
     public $phpmailer;  // This property has been made public for testing purposes.
 
-    protected static $default_properties = array(
+    protected static $default_properties = [
         'useragent' => 'CodeIgniter',
         'mailpath' => '/usr/sbin/sendmail',
         'protocol' => 'mail',
@@ -45,7 +45,7 @@ class MY_Email extends CI_Email {
         'smtp_debug' => 0,
         'encoding' => '8bit',
         'smtp_auto_tls' => true,
-        'smtp_conn_options' => array(),
+        'smtp_conn_options' => [],
         'oauth_type' => '',
         'oauth_instance' => null,
         'oauth_user_email' => '',
@@ -58,22 +58,22 @@ class MY_Email extends CI_Email {
         'dkim_selector' => '',
         'dkim_passphrase' => '',
         'dkim_identity' => '',
-    );
+    ];
 
-    protected $properties = array();
+    protected $properties = [];
 
     protected $mailer_engine = 'codeigniter';
     protected $CI;
 
-    protected static $protocols = array('mail', 'sendmail', 'smtp');
-    protected static $mailtypes = array('html', 'text');
-    protected static $encodings_ci = array('8bit', '7bit');
-    protected static $encodings_phpmailer = array('8bit', '7bit', 'binary', 'base64', 'quoted-printable');
+    protected static $protocols = ['mail', 'sendmail', 'smtp'];
+    protected static $mailtypes = ['html', 'text'];
+    protected static $encodings_ci = ['8bit', '7bit'];
+    protected static $encodings_phpmailer = ['8bit', '7bit', 'binary', 'base64', 'quoted-printable'];
 
 
     // The Constructor ---------------------------------------------------------
 
-    public function __construct(array $config = array()) {
+    public function __construct(array $config = []) {
 
         $this->CI = get_instance();
         $this->CI->load->helper('email');
@@ -132,7 +132,7 @@ class MY_Email extends CI_Email {
 
         $method = 'set_'.$name;
 
-        if (is_callable(array($this, $method))) {
+        if (is_callable([$this, $method])) {
             $this->$method($value);
         } else {
             $this->properties[$name] = $value;
@@ -181,7 +181,7 @@ class MY_Email extends CI_Email {
 
     // Initialization & Clearing -----------------------------------------------
 
-    public function initialize(array $config = array()) {
+    public function initialize(array $config = []) {
 
         foreach ($config as $key => $value) {
             $this->{$key} = $value;
@@ -384,7 +384,7 @@ class MY_Email extends CI_Email {
             // See https://github.com/ivantcholakov/codeigniter-phpmailer/issues/8
             // This change probably is not needed, done anyway.
             //$this->phpmailer->Subject = $subject;
-            $this->phpmailer->Subject = str_replace(array('{unwrap}', '{/unwrap}'), '', $subject);
+            $this->phpmailer->Subject = str_replace(['{unwrap}', '{/unwrap}'], '', $subject);
             //
 
         } else {
@@ -404,7 +404,7 @@ class MY_Email extends CI_Email {
             // Modified by Ivan Tcholakov, 01-AUG-2015.
             // See https://github.com/ivantcholakov/codeigniter-phpmailer/issues/8
             //$this->phpmailer->Body = $body;
-            $this->phpmailer->Body = str_replace(array('{unwrap}', '{/unwrap}'), '', $body);
+            $this->phpmailer->Body = str_replace(['{unwrap}', '{/unwrap}'], '', $body);
             //
         }
 
@@ -461,11 +461,11 @@ class MY_Email extends CI_Email {
                 $mime = $this->_mime_types(pathinfo($file, PATHINFO_EXTENSION));
                 fclose($fp);
 
-                $this->_attachments[] = array(
-                    'name' => array($file, $newname),
+                $this->_attachments[] = [
+                    'name' => [$file, $newname],
                     'disposition' => $disposition,
                     'type' => $mime,
-                );
+                ];
 
                 $newname = $newname === NULL ? basename($file) : $newname;
                 $cid = $this->attachment_cid($file);
@@ -476,11 +476,11 @@ class MY_Email extends CI_Email {
 
                 $file_content =& $file;
 
-                $this->_attachments[] = array(
-                    'name' => array($newname, $newname),
+                $this->_attachments[] = [
+                    'name' => [$newname, $newname],
                     'disposition' => $disposition,
                     'type' => $mime,
-                );
+                ];
 
                 $cid = $this->attachment_cid($newname);
             }
@@ -539,7 +539,7 @@ class MY_Email extends CI_Email {
         $value = (string) $value;
 
         if ($this->mailer_engine == 'phpmailer') {
-            $this->phpmailer->addCustomHeader($header, str_replace(array("\n", "\r"), '', $value));
+            $this->phpmailer->addCustomHeader($header, str_replace(["\n", "\r"], '', $value));
         }
 
         parent::set_header($header, $value);
@@ -558,7 +558,7 @@ class MY_Email extends CI_Email {
                 // Modified by Ivan Tcholakov, 01-AUG-2015.
                 // See https://github.com/ivantcholakov/codeigniter-phpmailer/issues/8
                 //$this->phpmailer->AltBody = $this->_get_alt_message();
-                $this->phpmailer->AltBody = str_replace(array('{unwrap}', '{/unwrap}'), '', $this->_get_alt_message());
+                $this->phpmailer->AltBody = str_replace(['{unwrap}', '{/unwrap}'], '', $this->_get_alt_message());
                 //
             }
 
@@ -577,20 +577,20 @@ class MY_Email extends CI_Email {
                     $this->phpmailer->AuthType = 'XOAUTH2';
 
                     $provider = new \League\OAuth2\Client\Provider\Google(
-                        array(
+                        [
                             'clientId' => $this->oauth_client_id,
                             'clientSecret' => $this->oauth_client_secret,
-                        )
+                        ]
                     );
 
                     $this->phpmailer->setOAuth(new \PHPMailer\PHPMailer\OAuth(
-                            array(
+                            [
                                 'provider' => $provider,
                                 'clientId' => $this->oauth_client_id,
                                 'clientSecret' => $this->oauth_client_secret,
                                 'refreshToken' => $this->oauth_refresh_token,
                                 'userName' => $this->oauth_user_email != '' ? $this->oauth_user_email : $this->smtp_user,
-                            )
+                            ]
                         )
                     );
 
@@ -601,20 +601,20 @@ class MY_Email extends CI_Email {
                     $this->phpmailer->AuthType = 'XOAUTH2';
 
                     $provider = new \Hayageek\OAuth2\Client\Provider\Yahoo(
-                        array(
+                        [
                             'clientId' => $this->oauth_client_id,
                             'clientSecret' => $this->oauth_client_secret,
-                        )
+                        ]
                     );
 
                     $this->phpmailer->setOAuth(new \PHPMailer\PHPMailer\OAuth(
-                            array(
+                            [
                                 'provider' => $provider,
                                 'clientId' => $this->oauth_client_id,
                                 'clientSecret' => $this->oauth_client_secret,
                                 'refreshToken' => $this->oauth_refresh_token,
                                 'userName' => $this->oauth_user_email != '' ? $this->oauth_user_email : $this->smtp_user,
-                            )
+                            ]
                         )
                     );
 
@@ -625,20 +625,20 @@ class MY_Email extends CI_Email {
                     $this->phpmailer->AuthType = 'XOAUTH2';
 
                     $provider = new \Stevenmaguire\OAuth2\Client\Provider\Microsoft(
-                        array(
+                        [
                             'clientId' => $this->oauth_client_id,
                             'clientSecret' => $this->oauth_client_secret,
-                        )
+                        ]
                     );
 
                     $this->phpmailer->setOAuth(new \PHPMailer\PHPMailer\OAuth(
-                            array(
+                            [
                                 'provider' => $provider,
                                 'clientId' => $this->oauth_client_id,
                                 'clientSecret' => $this->oauth_client_secret,
                                 'refreshToken' => $this->oauth_refresh_token,
                                 'userName' => $this->oauth_user_email != '' ? $this->oauth_user_email : $this->smtp_user,
-                            )
+                            ]
                         )
                     );
 
@@ -996,7 +996,7 @@ class MY_Email extends CI_Email {
 
     public function set_newline($newline = "\n") {
 
-        $newline = in_array($newline, array("\n", "\r\n", "\r")) ? $newline : "\n";
+        $newline = in_array($newline, ["\n", "\r\n", "\r"]) ? $newline : "\n";
 
         $this->properties['newline'] = $newline;
 
@@ -1140,7 +1140,7 @@ class MY_Email extends CI_Email {
     public function set_smtp_conn_options($value) {
 
         if (!is_array($value)) {
-            $value = array();
+            $value = [];
         }
 
         $this->properties['smtp_conn_options'] = $value;
@@ -1479,7 +1479,7 @@ class MY_Email extends CI_Email {
             }
         }
 
-        $result = array();
+        $result = [];
 
         foreach ($address as $addr) {
 
@@ -1501,7 +1501,7 @@ class MY_Email extends CI_Email {
 
         if ($result === null) {
 
-            $result = array('{APPPATH}' => APPPATH);
+            $result = ['{APPPATH}' => APPPATH];
 
             if (defined('COMMONPATH')) {
                 $result['{COMMONPATH}'] = COMMONPATH;
