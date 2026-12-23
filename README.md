@@ -6,13 +6,13 @@
 A CodeIgniter compatible email-library powered by PHPMailer
 ===========================================================
 
-Version: 1.6.0  
+Version: 1.6.1  
 Author: Ivan Tcholakov <ivantcholakov@gmail.com>, 2012-2026.  
 License: The MIT License (MIT), http://opensource.org/licenses/MIT
 
 This library is compatible with CodeIgniter 3.1.x and PHP >= 8.1.0.
 
-Tested on CodeIgniter 3.1.13 (March 3rd, 2022) and PHPMailer Version 7.1.1 (May 18th, 2026).
+Tested on CodeIgniter 3.1.13 (March 3rd, 2022) and PHPMailer Version 7.5.0 (December 7th, 2026).
 
 Links
 -----

@@ -2,13 +2,13 @@
 
 /**
  * CodeIgniter compatible email-library powered by PHPMailer.
- * Version: 1.6.0
+ * Version: 1.6.1
  * @author Ivan Tcholakov <ivantcholakov@gmail.com>, 2012-2026.
  * @license The MIT License (MIT), http://opensource.org/licenses/MIT
  * @link https://github.com/ivantcholakov/codeigniter-phpmailer
  *
  * Tested on CodeIgniter 3.1.13 (March 3rd, 2022) and
- * PHPMailer Version 7.1.1 (May 18th, 2026).
+ * PHPMailer Version 7.5.0 (December 7th, 2026).
  */
 
 class MY_Email extends CI_Email {
