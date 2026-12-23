@@ -17,3 +17,8 @@ Desktop.ini
 # IDE Files
 #-------------------------
 /nbproject/
+
+
+# PHP-CS-Fixer
+#-------------------------
+/.php-cs-fixer.cache
