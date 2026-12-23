@@ -1,0 +1,19 @@
+# OSX
+#-------------------------
+.DS_Store
+
+
+# Windows
+#-------------------------
+
+# Windows image file caches
+Thumbs.db
+ehthumbs.db
+
+# Folder config file
+Desktop.ini
+
+
+# IDE Files
+#-------------------------
+/nbproject/
